@@ -68,5 +68,3 @@ Note: The current version uses the `clear` command to clear the terminal, which 
 ## Learning Outcomes
 
 Through this project, I improved my understanding of structured programming, array manipulation, function decomposition, control flow and basic game logic.
-
-This project represents one of my first steps in software development as a Computer Engineering student.
