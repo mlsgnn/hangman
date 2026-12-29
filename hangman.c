@@ -53,16 +53,16 @@ void printArray1D(char arr[], unsigned int n)
 
 int createarray(char word[], char answer[])
 {
-  int lenght=0;
+  int length=0;
   for (int i=0; word[i]!='\0'; i++)
   {
     answer[i]=('_');
     printf("%c", answer[i]);
-    lenght++;
+    length++;
   }
-  answer[lenght] = '\0';
+  answer[length] = '\0';
 
-  return lenght;
+  return length;
 }
 
 void guessword(char word[], char answer[])
@@ -71,7 +71,7 @@ void guessword(char word[], char answer[])
 
   int n=createarray(word, answer);
   int lives=6;
-  bool win=false;
+  bool win=true;
   bool rightguess;
   do 
   {
@@ -91,12 +91,14 @@ void guessword(char word[], char answer[])
       lives--;
     printf("you have %d lives left\n\n", lives);
     printArray1D(answer, n);
-    for(unsigned int p=0; p<n; p++)
+    win=true;
+    for (int p = 0; p < n; p++)
     {
-      if (answer[p]!='_')
-        win=true;
-      else
-        win=false;
+        if (answer[p] == '_')
+        {
+            win = false;
+            break;
+        }
     }
   }
   while ( win==false && lives>0 );
